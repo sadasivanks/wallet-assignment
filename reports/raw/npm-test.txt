@@ -1,0 +1,54 @@
+
+> test
+> npm --prefix backend test && npm --prefix frontend test
+
+
+> wallet-backend@1.0.0 test
+> node --import tsx --test --test-reporter=spec --test-concurrency=1 tests/*.test.ts
+
+▶ basic
+  ✔ 1. initial wallet: balance 10, no transactions (73.11ms)
+  ✔ 2. normal spend: balance 9, one transaction (36.3966ms)
+  ✔ 3. idempotency: repeated requestId (both APIs) deducts once, same result (50.2399ms)
+  ✔ 6. different wallets can reuse the same requestId (26.9787ms)
+  ✔ validation: 400 for bad input, 404 for unknown wallet (14.7142ms)
+✔ basic (1845.4609ms)
+▶ concurrency
+  ✔ 4. 50 concurrent requests, same requestId, across both APIs: one deduction (169.8764ms)
+  ✔ 5. last credit: 20 different requestIds via both APIs, exactly one succeeds (78.563ms)
+  ✔ 7. 1 concurrent distinct spends on a fresh wallet (12.2845ms)
+  ✔ 7. 10 concurrent distinct spends on a fresh wallet (45.0807ms)
+  ✔ 7. 100 concurrent distinct spends on a fresh wallet (301.0006ms)
+  ✔ 7. 1000 concurrent distinct spends on a fresh wallet (3075.1568ms)
+  ✔ 8. GET consistency during concurrent spending, and read-after-success across APIs (313.7004ms)
+✔ concurrency (3996.8289ms)
+▶ failures
+  ✔ 9. lost HTTP response after commit: retry with same requestId returns original, no second deduction (23.0685ms)
+{"time":"2026-12-14T18:38:33.016Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/100/spend","error":"Injected failure after wallet update"}
+  ✔ 10. exception between DB changes before commit: full rollback (18.8035ms)
+  ✔ 11. insufficient credits is stored and replayed (24.7264ms)
+  ✔ 12. outcome survives restart of both APIs (1547.6637ms)
+✔ failures (1614.7067ms)
+ℹ tests 16
+ℹ suites 3
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8488.9551
+
+> wallet-frontend@1.0.0 test
+> node --import tsx --test --test-reporter=spec tests/*.test.ts
+
+✔ 13. timeout keeps requestId in storage; Retry reuses it; new Spend gets a new one (352.2435ms)
+✔ pending request survives a "reload" (new store on the same storage) (213.729ms)
+✔ 4xx is a definite rejection: storage cleared, not uncertain (0.654ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1464.7625

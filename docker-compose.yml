@@ -1,0 +1,71 @@
+# One command: docker compose up --build
+# MySQL 8 (InnoDB) + two independent API processes (separate containers/pools) + UI.
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: wallet_db
+      MYSQL_USER: wallet_user
+      MYSQL_PASSWORD: wallet_pass
+    command: --transaction-isolation=REPEATABLE-READ --max-connections=300
+    ports:
+      - "3307:3306"   # host 3307 so it does not clash with a local MySQL on 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/migrations/001_create_tables.sql:/docker-entrypoint-initdb.d/001_create_tables.sql:ro
+      - ./database/seeds/002_seed_wallets.sql:/docker-entrypoint-initdb.d/002_seed_wallets.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api1: &api
+    build: ./backend
+    environment: &apienv
+      PORT: 3001
+      INSTANCE_NAME: api1
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: wallet_user
+      DB_PASSWORD: wallet_pass
+      DB_NAME: wallet_db
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
+      FAILURE_INJECTION: ${FAILURE_INJECTION:-false}
+    ports:
+      - "3001:3001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api2:
+    <<: *api
+    environment:
+      <<: *apienv
+      PORT: 3002
+      INSTANCE_NAME: api2
+    ports:
+      - "3002:3002"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3002/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api1
+      - api2
+
+volumes:
+  mysql_data:

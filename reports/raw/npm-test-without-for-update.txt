@@ -1,0 +1,859 @@
+
+> wallet-backend@1.0.0 test
+> node --import tsx --test --test-reporter=spec --test-concurrency=1 tests/*.test.ts
+
+▶ basic
+  ✔ 1. initial wallet: balance 10, no transactions (66.6734ms)
+  ✔ 2. normal spend: balance 9, one transaction (31.505ms)
+  ✔ 3. idempotency: repeated requestId (both APIs) deducts once, same result (45.2404ms)
+  ✔ 6. different wallets can reuse the same requestId (27.1294ms)
+  ✔ validation: 400 for bad input, 404 for unknown wallet (14.3234ms)
+✔ basic (1085.8663ms)
+▶ concurrency
+  ✔ 4. 50 concurrent requests, same requestId, across both APIs: one deduction (149.0606ms)
+{"time":"2026-12-14T18:37:28.423Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.426Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.427Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.427Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.428Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.428Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.429Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.430Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.431Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.434Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.436Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.437Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.437Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.438Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.439Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.439Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/76/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+  ✖ 5. last credit: 20 different requestIds via both APIs, exactly one succeeds (95.9105ms)
+    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    
+    3 !== 19
+    
+        at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:91:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async Test.run (node:internal/test_runner/test:935:9)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: 3,
+      expected: 19,
+      operator: 'strictEqual'
+    }
+
+  ✔ 7. 1 concurrent distinct spends on a fresh wallet (10.4128ms)
+{"time":"2026-12-14T18:37:28.489Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/78/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.490Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/78/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.491Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/78/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.493Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/78/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.493Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/78/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+  ✖ 7. 10 concurrent distinct spends on a fresh wallet (42.7203ms)
+    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    
+    5 !== 10
+    
+        at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:104:14)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async Test.run (node:internal/test_runner/test:935:9)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: 5,
+      expected: 10,
+      operator: 'strictEqual'
+    }
+
+{"time":"2026-12-14T18:37:28.724Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.725Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.726Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.727Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.744Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.746Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.748Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.748Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.749Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.753Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.756Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.761Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.762Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.768Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.782Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.794Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.796Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.796Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.800Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.802Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.805Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.812Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.813Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.816Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.816Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.817Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.818Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.822Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.825Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.826Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.827Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.855Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.858Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.858Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.860Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.860Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.861Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.863Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.864Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.867Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.871Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.872Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.872Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.887Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.890Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.890Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.894Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.894Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.895Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.898Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.904Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.906Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.906Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.907Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.909Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.913Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.915Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.915Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.918Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.918Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.920Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.921Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.922Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.923Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.925Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.928Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.929Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.931Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.933Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"BIGINT UNSIGNED value is out of range in '(`wallet_db`.`wallets`.`balance` - 1)'","code":"ER_DATA_OUT_OF_RANGE"}
+{"time":"2026-12-14T18:37:28.939Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.941Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:28.978Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.008Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.018Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.020Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.029Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.032Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.035Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.036Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.036Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.039Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.040Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.041Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.041Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.042Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.062Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/79/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+  ✖ 7. 100 concurrent distinct spends on a fresh wallet (565.6369ms)
+    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    
+    4 !== 90
+    
+        at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:105:14)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async Test.run (node:internal/test_runner/test:935:9)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: 4,
+      expected: 90,
+      operator: 'strictEqual'
+    }
+
+{"time":"2026-12-14T18:37:29.577Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.577Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.578Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.579Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.585Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.586Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.587Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.588Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.589Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.591Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.593Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.595Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.595Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.596Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.596Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.597Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.598Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.598Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.600Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.601Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.602Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.608Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.611Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.612Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.613Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.613Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.615Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.616Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.617Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.618Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.619Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.622Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.622Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.622Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.623Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.623Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.626Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.627Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.627Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.628Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.628Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.629Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.632Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.632Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.633Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.634Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.636Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.637Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.638Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.639Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.641Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.642Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.643Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.645Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.649Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.650Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.652Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.653Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.654Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.657Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.657Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.660Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.660Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.661Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.661Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.662Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.662Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.664Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.666Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.667Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.667Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.668Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.669Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.669Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.671Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.672Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.673Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.675Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.678Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.680Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.682Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.683Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.684Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.686Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.687Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.687Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.687Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.688Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.688Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.688Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.689Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.690Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.691Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.692Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.693Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.694Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.695Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.696Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.696Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.884Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.952Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.969Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.973Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.976Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.976Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.979Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.980Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:29.996Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.003Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.004Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.005Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.006Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.007Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.014Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.015Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.015Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.015Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.016Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.016Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.017Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.017Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.021Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.208Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.446Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.446Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.699Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.706Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.711Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.717Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.718Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.718Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.719Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.719Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.719Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.722Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.725Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.729Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.732Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.741Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.742Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.748Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.750Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.750Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.751Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.752Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.758Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.761Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.762Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.762Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.763Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.765Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.765Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.773Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.774Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.775Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.777Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.777Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.778Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.781Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.782Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.784Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.786Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.786Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.789Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.791Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.791Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.793Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.795Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.795Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.796Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.798Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.804Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.805Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.810Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.815Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.818Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.821Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.821Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.823Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.823Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.824Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.825Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.829Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.834Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.836Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.836Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.837Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.839Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.839Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.840Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.840Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.840Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.845Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.847Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.853Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.857Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.860Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.862Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.865Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.866Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.868Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.875Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.876Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.881Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.883Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.884Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.885Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.888Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.889Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.889Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.890Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.894Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.898Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.902Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.903Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.903Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.904Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.905Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.914Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.916Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.918Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.918Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.920Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.920Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.921Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.924Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.937Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.941Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.950Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.953Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.955Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.957Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.958Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.959Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.960Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.962Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.961Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.969Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.975Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.981Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.981Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.984Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.986Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:30.999Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.008Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.017Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.304Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.314Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.325Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.332Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.336Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.344Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.344Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.355Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.356Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.358Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.363Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.364Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.365Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.371Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.378Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.382Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.385Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.390Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.393Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.398Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.399Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.400Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.406Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.412Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.414Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.419Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.422Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.423Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.424Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.453Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.454Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.456Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.468Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.468Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.469Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.470Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.481Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.482Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.489Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.491Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.493Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.512Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.513Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.515Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.517Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.517Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.519Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.521Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.522Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.524Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.527Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.531Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.531Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.533Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.533Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.534Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.535Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.545Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.546Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.546Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.551Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.551Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.552Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.563Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.563Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.564Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.564Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.565Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.569Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.581Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.581Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.582Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.590Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.591Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.595Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.596Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.597Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.598Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.599Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.601Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.604Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.604Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.630Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.632Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.632Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.632Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.634Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.635Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.635Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.635Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.638Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.639Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.640Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.648Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.649Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.684Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.687Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.688Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.689Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.703Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.715Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.716Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.734Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.735Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.763Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.785Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.786Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.788Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.805Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.839Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.846Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.847Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.850Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.852Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.861Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.869Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.871Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.876Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.881Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.883Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.885Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.891Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.899Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.905Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.911Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.941Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.952Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.967Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.991Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.994Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:31.997Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.003Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.019Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.021Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.023Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.068Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.069Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.077Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.078Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.080Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.082Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.124Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.161Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.181Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.192Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.195Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.214Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.236Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.318Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.377Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.535Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.544Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.544Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.547Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.551Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.555Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.557Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.558Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.558Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.562Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.569Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.570Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.582Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.600Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.601Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.602Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.601Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.602Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.604Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.606Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.620Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.625Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.663Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.664Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.674Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.684Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.685Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.697Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.699Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.703Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.707Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.708Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.713Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.715Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.719Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.721Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.722Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.722Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.724Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.724Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.725Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.732Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.745Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.747Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.750Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.761Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.762Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.769Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.772Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.772Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.773Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.774Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.774Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.774Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.774Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.775Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.776Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.778Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.779Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.781Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.786Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.788Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.788Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.789Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.789Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.794Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.794Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.795Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.796Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.797Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.797Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.798Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.799Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.801Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.802Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.803Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.804Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.805Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.805Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.806Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.806Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.808Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.809Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.811Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.812Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.814Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.813Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.818Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.819Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.820Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.820Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.821Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.822Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.824Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.827Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.827Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.828Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.829Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.829Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.830Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.830Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.835Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.836Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.837Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.837Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.838Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.840Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.840Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.840Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.841Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.842Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.843Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.843Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.845Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.845Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.846Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.851Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.853Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.853Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.854Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.854Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.855Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.856Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.859Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.861Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.863Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.863Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.863Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.864Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.865Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.865Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.866Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.867Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.868Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.869Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.870Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.871Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.871Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.874Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.876Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.878Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.879Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.879Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.880Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.882Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.882Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.885Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.886Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.887Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.887Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.888Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:32.889Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/80/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+  ✖ 7. 1000 concurrent distinct spends on a fresh wallet (4019.6752ms)
+    AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    
+    442 !== 990
+    
+        at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:105:14)
+        at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at async Test.run (node:internal/test_runner/test:935:9)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+      generatedMessage: true,
+      code: 'ERR_ASSERTION',
+      actual: 442,
+      expected: 990,
+      operator: 'strictEqual'
+    }
+
+{"time":"2026-12-14T18:37:33.167Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.169Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.173Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.174Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.175Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.175Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.177Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.178Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.181Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.182Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.183Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.185Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.186Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.186Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.187Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.189Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.190Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.191Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.193Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.194Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.194Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.195Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.198Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.199Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.199Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.204Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.206Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.207Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.208Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.208Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.209Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.210Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.210Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.211Z","level":"error","instance":"test-api2","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.214Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.215Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.216Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.216Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+{"time":"2026-12-14T18:37:33.217Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/81/spend","error":"Deadlock found when trying to get lock; try restarting transaction","code":"ER_LOCK_DEADLOCK"}
+  ✔ 8. GET consistency during concurrent spending, and read-after-success across APIs (147.6962ms)
+✖ concurrency (5032.0732ms)
+▶ failures
+  ✔ 9. lost HTTP response after commit: retry with same requestId returns original, no second deduction (17.6677ms)
+{"time":"2026-12-14T18:37:33.256Z","level":"error","instance":"test-api1","msg":"unhandled error","path":"/wallets/83/spend","error":"Injected failure after wallet update"}
+  ✔ 10. exception between DB changes before commit: full rollback (20.0038ms)
+  ✔ 11. insufficient credits is stored and replayed (29.2552ms)
+  ✔ 12. outcome survives restart of both APIs (1184.742ms)
+✔ failures (1252.3937ms)
+ℹ tests 16
+ℹ suites 3
+ℹ pass 12
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7985.2987
+
+✖ failing tests:
+
+test at tests\wallet.test.ts:2:4589
+✖ 5. last credit: 20 different requestIds via both APIs, exactly one succeeds (95.9105ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 19
+  
+      at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:91:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 19,
+    operator: 'strictEqual'
+  }
+
+test at tests\wallet.test.ts:2:5281
+✖ 7. 10 concurrent distinct spends on a fresh wallet (42.7203ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 10
+  
+      at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:104:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 10,
+    operator: 'strictEqual'
+  }
+
+test at tests\wallet.test.ts:2:5281
+✖ 7. 100 concurrent distinct spends on a fresh wallet (565.6369ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 90
+  
+      at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:105:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 90,
+    operator: 'strictEqual'
+  }
+
+test at tests\wallet.test.ts:2:5281
+✖ 7. 1000 concurrent distinct spends on a fresh wallet (4019.6752ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  442 !== 990
+  
+      at TestContext.<anonymous> (C:\Users\Admin\wallet-assignment\backend\tests\wallet.test.ts:105:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:935:9)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:633:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 442,
+    expected: 990,
+    operator: 'strictEqual'
+  }

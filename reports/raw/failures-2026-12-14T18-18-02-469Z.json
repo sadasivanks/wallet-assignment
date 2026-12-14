@@ -1,0 +1,152 @@
+
+
+// npm run burst  ---
+// npm run failures ---
+
+
+[
+  {
+    "scenario": "A. 50 concurrent calls, one requestId, alternating API 1 / API 2",
+    "trigger": "Promise.all of 50 POST /wallets/32/spend {requestId:\"dup50-32\"}",
+    "walletId": 32,
+    "requestId": "dup50-32",
+    "expected": "all 50 responses identical success with one transactionId; balance 9; 1 ledger row; 1 request row",
+    "observed": {
+      "distinctResponses": [
+        "{\"status\":\"success\",\"transactionId\":\"0821abc1-9d2b-45c7-8beb-bec68c64c0ef\",\"balance\":9}"
+      ],
+      "perApi": {
+        "api1": 25,
+        "api2": 25
+      }
+    },
+    "dbBefore": {
+      "balance": 10,
+      "ledgerRows": 0,
+      "requestRows": 0,
+      "requests": []
+    },
+    "dbAfter": {
+      "balance": 9,
+      "ledgerRows": 1,
+      "requestRows": 1,
+      "requests": [
+        {
+          "request_id": "dup50-32",
+          "status": "success",
+          "transaction_id": "0821abc1-9d2b-45c7-8beb-bec68c64c0ef",
+          "balance_after": 9
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "scenario": "B. Lose a successful HTTP response after commit, retry with the same requestId",
+    "trigger": "header x-drop-response-after-commit: true -> API commits, then req.socket.destroy() (controllers/walletController.ts)",
+    "walletId": 33,
+    "requestId": "lost-33",
+    "expected": "first call: network error, but DB already shows balance 9 + 1 ledger row; retry (other API) returns that same transactionId; DB unchanged by retry",
+    "observed": {
+      "firstCall": {
+        "api": 1,
+        "status": 0,
+        "error": "fetch failed (UND_ERR_SOCKET)"
+      },
+      "retry": {
+        "api": 2,
+        "status": 200,
+        "body": {
+          "status": "success",
+          "transactionId": "48462fa8-cd46-451a-835f-b050178b0467",
+          "balance": 9
+        }
+      }
+    },
+    "dbBefore": {
+      "balance": 10,
+      "ledgerRows": 0,
+      "requestRows": 0,
+      "requests": []
+    },
+    "dbAfterCommit": {
+      "balance": 9,
+      "ledgerRows": 1,
+      "requestRows": 1,
+      "requests": [
+        {
+          "request_id": "lost-33",
+          "status": "success",
+          "transaction_id": "48462fa8-cd46-451a-835f-b050178b0467",
+          "balance_after": 9
+        }
+      ]
+    },
+    "dbAfterRetry": {
+      "balance": 9,
+      "ledgerRows": 1,
+      "requestRows": 1,
+      "requests": [
+        {
+          "request_id": "lost-33",
+          "status": "success",
+          "transaction_id": "48462fa8-cd46-451a-835f-b050178b0467",
+          "balance_after": 9
+        }
+      ]
+    },
+    "pass": true
+  },
+  {
+    "scenario": "C. Exception between database changes, before commit",
+    "trigger": "header x-fail-after-update: true -> throw after UPDATE wallets, before INSERT wallet_transactions (services/walletService.ts)",
+    "walletId": 34,
+    "requestId": "boom-34",
+    "expected": "first call 500; DB identical to before (balance 10, 0 ledger rows, 0 request rows); same requestId later applies once",
+    "observed": {
+      "firstCall": {
+        "api": 1,
+        "status": 500,
+        "body": {
+          "error": "internal_error",
+          "message": "Internal server error"
+        }
+      },
+      "retry": {
+        "api": 2,
+        "status": 200,
+        "body": {
+          "status": "success",
+          "transactionId": "295a498f-1c65-4579-8a64-8395d6ceb0f3",
+          "balance": 9
+        }
+      }
+    },
+    "dbBefore": {
+      "balance": 10,
+      "ledgerRows": 0,
+      "requestRows": 0,
+      "requests": []
+    },
+    "dbAfterFailure": {
+      "balance": 10,
+      "ledgerRows": 0,
+      "requestRows": 0,
+      "requests": []
+    },
+    "dbAfterRetry": {
+      "balance": 9,
+      "ledgerRows": 1,
+      "requestRows": 1,
+      "requests": [
+        {
+          "request_id": "boom-34",
+          "status": "success",
+          "transaction_id": "295a498f-1c65-4579-8a64-8395d6ceb0f3",
+          "balance_after": 9
+        }
+      ]
+    },
+    "pass": true
+  }
+]

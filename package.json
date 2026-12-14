@@ -1,0 +1,15 @@
+{
+  "name": "wallet-assignment",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install && npm --prefix backend run db:setup",
+    "start": "concurrently -k -n api1,api2,ui -c blue,magenta,green \"npm --prefix backend run serve:api1\" \"npm --prefix backend run serve:api2\" \"npm --prefix frontend run dev\"",
+    "start:docker": "docker compose up --build",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "burst": "npm --prefix backend run burst --",
+    "failures": "npm --prefix backend run failures"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,14 @@
+###  npm run setup
+
+This installs backend + frontend packages, creates wallet_db,
+runs migrations and seeds 10 wallets with 10 credits each.
+
+###  Start both APIs and the UI (one command)
+npm start
+
+- API 1: http://localhost:3001
+- API 2: http://localhost:3002
+- UI:    http://localhost:5173   <- open this in the browser
+
+###  Run all tests (one command, in a second terminal)
+npm test
